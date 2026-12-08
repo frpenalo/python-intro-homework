@@ -80,6 +80,62 @@ def parse_data(data):
     return countries
 
 
+def print_country(country):
+    print(
+        f'{country["name"]} — '
+        f'Capital: {country["capital"]} | '
+        f'Region: {country["region"]} | '
+        f'Population: {country["population"]:,}'
+    )
+
+
+def search_by_name(countries):
+    search = input("Enter a country name: ").strip().lower()
+
+    if search == "":
+        print("Please enter a country name.")
+        return
+
+    matches = []
+
+    for country in countries:
+        if search in country["name"].lower():
+            matches.append(country)
+
+    if not matches:
+        print("No countries found.")
+        return
+
+    for country in matches:
+        print_country(country)
+
+
+def filter_by_region(countries):
+    region = input("Enter a region: ").strip().lower()
+
+    if region == "":
+        print("Please enter a region.")
+        return
+
+    matches = []
+
+    for country in countries:
+        if country["region"].lower() == region:
+            matches.append(country)
+
+    if not matches:
+        print("No countries found in that region.")
+        return
+
+    matches.sort(
+        key=lambda country: country["population"],
+        reverse=True
+    )
+
+    for country in matches:
+        print_country(country)
+
+
 def main():
     data = fetch_data()
 
@@ -89,6 +145,27 @@ def main():
     countries = parse_data(data)
 
     print("Countries loaded:", len(countries))
+
+    while True:
+        print("\n=== Country Explorer ===")
+        print("1. Search by country name")
+        print("2. Filter by region")
+        print("3. Quit")
+
+        choice = input("Choose an option (1-3): ").strip()
+
+        if choice == "1":
+            search_by_name(countries)
+
+        elif choice == "2":
+            filter_by_region(countries)
+
+        elif choice == "3":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please choose 1, 2, or 3.")
 
 
 main()
