@@ -17,3 +17,12 @@ Install the required packages:
 
 ```bash
 pip install -r requirements.txt
+```
+
+## Run
+
+Run the program with:
+
+```bash
+python main.py
+```
